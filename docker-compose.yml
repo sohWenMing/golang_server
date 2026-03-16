@@ -4,8 +4,6 @@ services:
   db:
     image: postgres:16.2-bookworm
     restart: always
-    env_file:
-      - path: ./container.env
     environment:
       - POSTGRES_USER=${DB_USER}
       - POSTGRES_PASSWORD=${DB_PASSWORD}
@@ -17,10 +15,9 @@ services:
   app:
     build:
       context: .
-      dockerfile: ./cmd/server/Dockerfile
-    restart: always
-    env_file:
-      - path: ./container.env
+      dockerfile: ./cmd/app/Dockerfile
+    depends_on:
+      - db
     environment:
       - POSTGRES_USER=${DB_USER}
       - POSTGRES_PASSWORD=${DB_PASSWORD}
@@ -30,6 +27,7 @@ services:
       - POSTGRES_DB_SSLMODE=${DB_SSLMODE}
     ports:
       - "80:80"
+    restart: always
 
 volumes:
   postgres_data:
