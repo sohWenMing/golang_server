@@ -27,8 +27,6 @@ The deployment strategy is current simple
 ```
 docker compose -f docker-compose.yml \
 docker-compose-override.yml up
-
-
 ```
 
 If there are issues, run :
