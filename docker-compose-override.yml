@@ -1,0 +1,35 @@
+name: golang-server-override
+
+services:
+  db:
+    image: postgres:16.2-bookworm
+    restart: always
+    environment:
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=${DB_NAME}
+    ports:
+      - "${DB_PORT}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  app:
+    # note, there will be a warning here sometimes if we use !reset
+    # but it's fine, and this is required for the override to work
+    # properly
+    build: !reset null
+    image: nindgabeet/golang_server:latest
+    depends_on:
+      - db
+    environment:
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_HOST=${DB_HOST}
+      - POSTGRES_PORT=${DB_PORT}
+      - POSTGRES_DB_NAME=${DB_NAME}
+      - POSTGRES_DB_SSLMODE=${DB_SSLMODE}
+    ports:
+      - "80:80"
+    # restart: always
+
+volumes:
+  postgres_data:

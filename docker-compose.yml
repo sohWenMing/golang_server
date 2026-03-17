@@ -1,4 +1,4 @@
-name: golang-server
+name: golang-server-dev
 
 services:
   db:
@@ -22,12 +22,12 @@ services:
       - POSTGRES_USER=${DB_USER}
       - POSTGRES_PASSWORD=${DB_PASSWORD}
       - POSTGRES_HOST=${DB_HOST}
-      - POSTGRES_POST=${DB_PORT}
+      - POSTGRES_PORT=${DB_PORT}
       - POSTGRES_DB_NAME=${DB_NAME}
       - POSTGRES_DB_SSLMODE=${DB_SSLMODE}
     ports:
       - "80:80"
-    restart: always
+    # restart: always
 
 volumes:
   postgres_data:
